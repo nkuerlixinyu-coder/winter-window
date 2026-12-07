@@ -7,11 +7,13 @@
   <meta name="description" content="起雾的窗、照片连成的星座、照片落成的雪、挂满日子的树、烛光里的一封信。一个可以装进你们自己照片的圣诞网页。">
   <meta name="theme-color" content="#05070d">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="冬夜的窗 · 一个用照片做的圣诞网页">
-  <meta property="og:description" content="起雾的窗、照片连成的星座、照片落成的雪、挂满日子的树、烛光里的一封信。">
+  <meta property="og:title" content="冬夜的窗 · A Winter Window">
+  <meta property="og:description" content="一个用照片做的圣诞网页：起雾的窗、照片连成的星座、照片落成的雪、烛光里的一封信。A Christmas web page made of photos.">
   <meta property="og:url" content="__SITE__/">
   <meta property="og:image" content="__SITE__/shots/cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="zh-CN" href="__SITE__/?lang=zh">
+  <link rel="alternate" hreflang="en" href="__SITE__/?lang=en">
   <link rel="icon" href="../assets/icons/icon-192.png">
   <link rel="stylesheet" href="../css/fonts.css">
   <style>
@@ -31,6 +33,14 @@
     a { color: inherit; }
     img { display: block; max-width: 100%; }
     .wrap { width: min(1180px, 100% - 40px); margin: 0 auto; }
+
+    /* ---------- language switch ---------- */
+    .lang { position: fixed; z-index: 8; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); display: flex; padding: 3px;
+      border-radius: 999px; border: 1px solid var(--line); background: rgba(5, 7, 13, .55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .lang button { appearance: none; border: 0; background: none; color: var(--frost-3); font: 13px/1 var(--serif); letter-spacing: .08em; padding: 8px 13px;
+      border-radius: 999px; cursor: pointer; transition: color .25s, background .25s; }
+    .lang button:hover { color: var(--frost); }
+    .lang button[aria-pressed="true"] { background: rgba(236, 211, 162, .16); color: var(--gold); }
 
     /* ---------- hero ---------- */
     .hero { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; text-align: center; }
@@ -115,6 +125,20 @@
     .end .merry { font: clamp(46px, 7vw, 84px) var(--script); color: var(--gold); text-shadow: 0 0 30px rgba(255, 200, 120, .35); }
     footer { padding: 30px 20px 50px; text-align: center; font-size: 13px; color: var(--frost-3); line-height: 2; border-top: 1px solid var(--line); }
 
+    /* ---------- English: Latin text wants much less letter-spacing ---------- */
+    /* the Chinese serif draws ’ “ ” — as full-width; take just those from a Latin serif */
+    @font-face { font-family: 'XPunct'; src: local('Georgia'), local('Times New Roman'), local('Noto Serif'), local('NotoSerif-Regular'), url(../assets/fonts/display.woff2) format('woff2');
+      unicode-range: U+2013-2014, U+2018-2019, U+201C-201D, U+2026; }
+    html[lang="en"] body { font-family: 'XPunct', var(--serif); }
+    html[lang="en"] .hero__sub { letter-spacing: .01em; max-width: 36em; }
+    html[lang="en"] .hero__tip, html[lang="en"] .try { letter-spacing: .04em; }
+    html[lang="en"] .btn { letter-spacing: .05em; }
+    html[lang="en"] .head small { font: 400 15px var(--serif); letter-spacing: .32em; }
+    html[lang="en"] .head h2 { font: 500 clamp(32px, 4.2vw, 48px)/1.2 var(--display); letter-spacing: .01em; text-indent: 0; }
+    html[lang="en"] .day__date { letter-spacing: .12em; }
+    html[lang="en"] .day h3 { font: 500 30px/1.25 var(--display); letter-spacing: .01em; }
+    html[lang="en"] .feat b, html[lang="en"] .step b { letter-spacing: .02em; }
+
     /* lightbox */
     .lb { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: rgba(3, 4, 8, .92); opacity: 0; pointer-events: none;
       transition: opacity .35s; cursor: zoom-out; padding: 3vmin; }
@@ -140,18 +164,23 @@
 </head>
 <body>
 
+<div class="lang" role="group" aria-label="Language / 语言">
+  <button type="button" data-l="zh" aria-pressed="true" lang="zh-CN">中文</button>
+  <button type="button" data-l="en" aria-pressed="false" lang="en">EN</button>
+</div>
+
 <header class="hero">
   <div class="hero__bg"></div>
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="hero__in">
     <div class="hero__en">a winter window</div>
     <h1>冬夜的窗</h1>
-    <p class="hero__sub">一个用照片做的圣诞网页。<br>起雾的窗、照片连成的星座、照片落成的雪、挂满日子的树，和烛光里的一封信。</p>
+    <p class="hero__sub" data-t="sub">一个用照片做的圣诞网页。<br>起雾的窗、照片连成的星座、照片落成的雪、挂满日子的树，和烛光里的一封信。</p>
     <div class="btns">
-      <a class="btn btn--main" href="../">打开演示 →</a>
-      <a class="btn" href="https://github.com/__REPO__">GitHub 源码</a>
+      <a class="btn btn--main" href="../" data-t="open">打开演示 →</a>
+      <a class="btn" href="https://github.com/__REPO__" data-t="source">GitHub 源码</a>
     </div>
-    <p class="hero__tip">电脑、手机都能看 · 戴上耳机会更好</p>
+    <p class="hero__tip" data-t="tip">电脑、手机都能看 · 戴上耳机会更好</p>
   </div>
   <a class="hero__down" href="#chapters">SCROLL</a>
 </header>
@@ -160,57 +189,57 @@
   <section id="chapters">
     <div class="wrap">
       <div class="head reveal">
-        <small>eight chapters</small>
-        <h2>八章</h2>
-        <p>每章只有一个动作，不用说明就会玩。<br>画面里没有一张模板图：玻璃、星空、雪、树、烛光和八音盒，都是打开的时候现场画出来、现场合成的。</p>
+        <small data-t="chS">eight chapters</small>
+        <h2 data-t="chH">八章</h2>
+        <p data-t="chP">每章只有一个动作，不用说明就会玩。<br>画面里没有一张模板图：玻璃、星空、雪、树、烛光和八音盒，都是打开的时候现场画出来、现场合成的。</p>
       </div>
       <div class="chapters">
         <article class="ch reveal">
           <div class="shot"><img src="shots/window.webp" alt="起雾的窗户上写着 Merry Christmas" loading="lazy"></div>
           <div class="ch__meta"><span class="ch__num">壹</span><span class="ch__name">窗</span><span class="ch__en">the window</span></div>
-          <p>一扇起了雾的窗。看不见的手指慢慢写出 Merry Christmas 和她的名字；鼠标划过就擦开雾，水珠顺着擦痕流下来。双击哈一口气，会显出一行藏着的字。</p>
+          <p data-t="c1">一扇起了雾的窗。看不见的手指慢慢写出 Merry Christmas 和她的名字；鼠标划过就擦开雾，水珠顺着擦痕流下来。双击哈一口气，会显出一行藏着的字。</p>
         </article>
         <article class="ch reveal">
           <div class="shot"><img src="shots/stars.webp" alt="去过的地方连成星座" loading="lazy"></div>
           <div class="ch__meta"><span class="ch__num">贰</span><span class="ch__name">星</span><span class="ch__en">our stars</span></div>
-          <p>照片里的 GPS 变成星星，同一座城市的星连成星座。在一起多少天、去过几座城市、一起走了多少公里，都是从照片里算出来的。</p>
+          <p data-t="c2">照片里的 GPS 变成星星，同一座城市的星连成星座。在一起多少天、去过几座城市、一起走了多少公里，都是从照片里算出来的。</p>
         </article>
         <article class="ch reveal">
           <div class="shot"><img src="shots/snow.webp" alt="照片像雪一样飘落" loading="lazy"></div>
           <div class="ch__meta"><span class="ch__num">叁</span><span class="ch__name">雪</span><span class="ch__en">snowfall</span></div>
-          <p>照片像雪一样落下来，近的清楚、远的像失焦。点一下就"接住"一张；也可以从第一天开始，一张一张看。</p>
+          <p data-t="c3">照片像雪一样落下来，近的清楚、远的像失焦。点一下就"接住"一张；也可以从第一天开始，一张一张看。</p>
         </article>
         <article class="ch reveal">
           <div class="shot"><img src="shots/tree.webp" alt="挂满照片玻璃球的圣诞树" loading="lazy"></div>
           <div class="ch__meta"><span class="ch__num">肆</span><span class="ch__name">树</span><span class="ch__en">the tree</span></div>
-          <p>每颗玻璃球里是你们的一天，点在树上就挂上去，树上的灯就多亮一段。挂满以后点亮树顶的星，树下会出现礼物。</p>
+          <p data-t="c4">每颗玻璃球里是你们的一天，点在树上就挂上去，树上的灯就多亮一段。挂满以后点亮树顶的星，树下会出现礼物。</p>
         </article>
         <article class="ch reveal">
           <div class="shot"><img src="shots/globe.webp" alt="水晶球里是一张照片" loading="lazy"></div>
           <div class="ch__meta"><span class="ch__num">伍</span><span class="ch__name">球</span><span class="ch__en">snow globe</span></div>
-          <p>按住水晶球摇一摇（手机上可以直接摇手机），雪落定以后，里面站着的是另一天。每摇五次，会出现一张手写的小纸条。</p>
+          <p data-t="c5">按住水晶球摇一摇（手机上可以直接摇手机），雪落定以后，里面站着的是另一天。每摇五次，会出现一张手写的小纸条。</p>
         </article>
         <article class="ch reveal">
           <div class="shot"><img src="shots/sparkler.webp" alt="仙女棒画出的一颗心" loading="lazy"></div>
           <div class="ch__meta"><span class="ch__num">陆</span><span class="ch__name">光</span><span class="ch__en">sparklers</span></div>
-          <p>鼠标变成一根仙女棒，按住写，写下的光会一直亮着。点"定格"，会冲洗出一张带橙色日期戳的照片。</p>
+          <p data-t="c6">鼠标变成一根仙女棒，按住写，写下的光会一直亮着。点"定格"，会冲洗出一张带橙色日期戳的照片。</p>
         </article>
         <article class="ch reveal">
           <div class="shot"><img src="shots/letter.webp" alt="烛光下的一封信" loading="lazy"></div>
           <div class="ch__meta"><span class="ch__num">柒</span><span class="ch__name">信</span><span class="ch__en">a letter</span></div>
-          <p>先拆开火漆封口的信封，然后是一间黑屋子，鼠标是一支蜡烛，只有烛光照到的字才看得清。读完，会有一个问题。</p>
+          <p data-t="c7">先拆开火漆封口的信封，然后是一间黑屋子，鼠标是一支蜡烛，只有烛光照到的字才看得清。读完，会有一个问题。</p>
         </article>
         <article class="ch reveal">
           <div class="shot"><img src="shots/promise.webp" alt="星空里的 Merry Christmas" loading="lazy"></div>
           <div class="ch__meta"><span class="ch__num">捌</span><span class="ch__name">约</span><span class="ch__en">a promise</span></div>
-          <p>按住火漆印说"好"，最后一章才会打开：你们的星座，和她亲手放上去的下一颗星。</p>
+          <p data-t="c8">按住火漆印说"好"，最后一章才会打开：你们的星座，和她亲手放上去的下一颗星。</p>
         </article>
       </div>
 
       <div class="strip">
-        <figure class="reveal"><div class="shot"><img src="shots/envelope.webp" alt="火漆封口的信封" loading="lazy"></div><figcaption>信封和火漆印，点一下火漆才拆开</figcaption></figure>
-        <figure class="reveal"><div class="shot"><img src="shots/ask.webp" alt="以后的每一个冬天，都和我一起过，好不好" loading="lazy"></div><figcaption>按住火漆，心跳越来越快，直到说"好"</figcaption></figure>
-        <figure class="reveal"><div class="shot"><img src="shots/viewer.webp" alt="看照片的界面" loading="lazy"></div><figcaption>每张照片都点得开：日期、地点、实况会动</figcaption></figure>
+        <figure class="reveal"><div class="shot"><img src="shots/envelope.webp" alt="火漆封口的信封" loading="lazy"></div><figcaption data-t="f1">信封和火漆印，点一下火漆才拆开</figcaption></figure>
+        <figure class="reveal"><div class="shot"><img src="shots/ask.webp" alt="以后的每一个冬天，都和我一起过，好不好" loading="lazy"></div><figcaption data-t="f2">按住火漆，心跳越来越快，直到说"好"</figcaption></figure>
+        <figure class="reveal"><div class="shot"><img src="shots/viewer.webp" alt="看照片的界面" loading="lazy"></div><figcaption data-t="f3">每张照片都点得开：日期、地点、实况会动</figcaption></figure>
       </div>
     </div>
   </section>
@@ -218,9 +247,9 @@
   <section id="days">
     <div class="wrap">
       <div class="head reveal">
-        <small>from the first snow to christmas</small>
-        <h2>从初雪到圣诞</h2>
-        <p>它不是只看一遍的礼物。从送出的那天到圣诞节，每天有一格倒数可以拆；圣诞节当天，开场是一份礼物。<br>下面每个链接都会"假装今天是那一天"，可以直接体验。</p>
+        <small data-t="dS">from the first snow to christmas</small>
+        <h2 data-t="dH">从初雪到圣诞</h2>
+        <p data-t="dP">它不是只看一遍的礼物。从送出的那天到圣诞节，每天有一格倒数可以拆；圣诞节当天，开场是一份礼物。<br>下面每个链接都会"假装今天是那一天"，可以直接体验。</p>
       </div>
       <div class="days">
         <div class="day reveal">
@@ -229,10 +258,10 @@
             <div class="shot"><img src="shots/advent.webp" alt="圣诞倒数日历" loading="lazy"></div>
           </div>
           <div>
-            <div class="day__date">12 · 07 · 初雪</div>
-            <h3>送给她的那天</h3>
-            <p>第一次打开，夜空里下起雪："今年的第一场雪 · 下雪了 · 想和你一起看"。左下角多了一个小礼物盒，是圣诞倒数日历，每天能拆一格，格子里是你们这一年的某一天。</p>
-            <a class="try" href="../?date=2026-12-07T20:00">打开 12 月 7 日 →</a>
+            <div class="day__date" data-t="d1d">12 · 07 · 初雪</div>
+            <h3 data-t="d1h">送给她的那天</h3>
+            <p data-t="d1p">第一次打开，夜空里下起雪："今年的第一场雪 · 下雪了 · 想和你一起看"。左下角多了一个小礼物盒，是圣诞倒数日历，每天能拆一格，格子里是你们这一年的某一天。</p>
+            <a class="try" href="../?date=2026-12-07T20:00" data-t="d1a">打开 12 月 7 日 →</a>
           </div>
         </div>
         <div class="day reveal">
@@ -242,27 +271,27 @@
           </div>
           <div>
             <div class="day__date">12 · 12</div>
-            <h3>剪一片雪花</h3>
-            <p>格子里有一张折了 12 层的纸和一把剪刀。拖动就是剪，展开就是一片只属于她的雪花，还可以让它落进以后每一次开场的雪里。</p>
-            <a class="try" href="../?date=2026-12-12T20:00">打开 12 月 12 日 →</a>
+            <h3 data-t="d2h">剪一片雪花</h3>
+            <p data-t="d2p">格子里有一张折了 12 层的纸和一把剪刀。拖动就是剪，展开就是一片只属于她的雪花，还可以让它落进以后每一次开场的雪里。</p>
+            <a class="try" href="../?date=2026-12-12T20:00" data-t="d2a">打开 12 月 12 日 →</a>
           </div>
         </div>
         <div class="day reveal">
           <div class="day__pics"><div class="shot"><img src="shots/cracker.webp" alt="拉开的圣诞拉炮和纸条" loading="lazy"></div></div>
           <div>
             <div class="day__date">12 · 20</div>
-            <h3>圣诞拉炮</h3>
-            <p>抓住一头往外拉，"砰"一声，掉出一顶纸皇冠和一张小纸条：冷笑话、今日运势，或者"恭喜你，抽中一个男朋友"。</p>
-            <a class="try" href="../?date=2026-12-20T20:00">打开 12 月 20 日 →</a>
+            <h3 data-t="d3h">圣诞拉炮</h3>
+            <p data-t="d3p">抓住一头往外拉，"砰"一声，掉出一顶纸皇冠和一张小纸条：冷笑话、今日运势，或者"恭喜你，抽中一个男朋友"。</p>
+            <a class="try" href="../?date=2026-12-20T20:00" data-t="d3a">打开 12 月 20 日 →</a>
           </div>
         </div>
         <div class="day reveal">
           <div class="day__pics"><div class="shot"><img src="shots/countdown.webp" alt="平安夜零点前的倒数" loading="lazy"></div></div>
           <div>
             <div class="day__date">12 · 24 · 23:59:50</div>
-            <h3>平安夜零点</h3>
-            <p>如果她正开着网页，零点前十秒屏幕会暗下来倒数，零点一到："圣诞快乐"，然后直接拆礼物。</p>
-            <a class="try" href="../?date=2026-12-24T23:59:40">从 23:59:40 开始等 →</a>
+            <h3 data-t="d4h">平安夜零点</h3>
+            <p data-t="d4p">如果她正开着网页，零点前十秒屏幕会暗下来倒数，零点一到："圣诞快乐"，然后直接拆礼物。</p>
+            <a class="try" href="../?date=2026-12-24T23:59:40" data-t="d4a">从 23:59:40 开始等 →</a>
           </div>
         </div>
         <div class="day reveal">
@@ -271,22 +300,22 @@
             <div class="shot"><img src="shots/xmas-tree.webp" alt="所有照片长成一棵圣诞树" loading="lazy"></div>
           </div>
           <div>
-            <div class="day__date">12 · 25 · 圣诞</div>
-            <h3>树下的礼物</h3>
-            <p>开场是一个系着红丝带的礼物盒。拆开，是一段"这一年的我们"：一个月一页，配八音盒的《铃儿响叮当》。最后所有照片落下来，长成一棵圣诞树。以后每年圣诞，都会换成那一年的照片。</p>
-            <a class="try" href="../?date=2026-12-25T10:00">打开圣诞节 →</a>
+            <div class="day__date" data-t="d5d">12 · 25 · 圣诞</div>
+            <h3 data-t="d5h">树下的礼物</h3>
+            <p data-t="d5p">开场是一个系着红丝带的礼物盒。拆开，是一段"这一年的我们"：一个月一页，配八音盒的《铃儿响叮当》。最后所有照片落下来，长成一棵圣诞树。以后每年圣诞，都会换成那一年的照片。</p>
+            <a class="try" href="../?date=2026-12-25T10:00" data-t="d5a">打开圣诞节 →</a>
           </div>
         </div>
       </div>
-      <p class="note">带日期的链接只是预览：拆过的格子、说过的"好"只记在当前标签页里，关掉就没了。</p>
+      <p class="note" data-t="note">带日期的链接只是预览：拆过的格子、说过的"好"只记在当前标签页里，关掉就没了。</p>
     </div>
   </section>
 
   <section id="phone">
     <div class="head reveal wrap">
-      <small>on the phone</small>
-      <h2>手机上</h2>
-      <p>竖屏重新排过版；水晶球可以真的摇手机，安卓上拆火漆、挂玻璃球时会轻轻震一下。也可以打包成安卓 App 和 Windows 程序。</p>
+      <small data-t="pS">on the phone</small>
+      <h2 data-t="pH">手机上</h2>
+      <p data-t="pP">竖屏重新排过版；水晶球可以真的摇手机，安卓上拆火漆、挂玻璃球时会轻轻震一下。也可以打包成安卓 App 和 Windows 程序。</p>
     </div>
     <div class="phones reveal">
       <div class="phone"><img src="shots/phone-gate.webp" alt="手机上的开场" loading="lazy"></div>
@@ -301,16 +330,16 @@
   <section id="how">
     <div class="wrap">
       <div class="head reveal">
-        <small>how it is made</small>
-        <h2>里面是什么</h2>
+        <small data-t="hS">how it is made</small>
+        <h2 data-t="hH">里面是什么</h2>
       </div>
       <div class="feats reveal">
-        <div class="feat"><b>现场画出来的</b><span>窗上的雾和水珠是 WebGL 实时模拟的，仙女棒是长曝光，八音盒的《平安夜》是浏览器现场合成的。</span></div>
-        <div class="feat"><b>照片不出门</b><span>照片在你自己的电脑上处理：读时间和 GPS、配对实况、压缩、离线查城市名。不上传到任何地方。</span></div>
-        <div class="feat"><b>实况会动</b><span>iPhone 的实况照片（HEIC + MOV）自动配对，在网页里会动一下，鼠标放上去再动。</span></div>
-        <div class="feat"><b>会记住她做过的事</b><span>挂上的玻璃球、拆过的格子、剪下的雪花、说过的"好"，下次打开都还在。</span></div>
-        <div class="feat"><b>没网也能看</b><span>可以"添加到主屏幕"，看过的照片断网也能打开。纯 HTML / CSS / JS，不需要服务器。</span></div>
-        <div class="feat"><b>可以一直打开</b><span>以后每次打开，开场会换一句话、换一张"那年的今天"；纪念日、生日、每年的十二月，都有不一样的东西。</span></div>
+        <div class="feat" data-t="h1"><b>现场画出来的</b><span>窗上的雾和水珠是 WebGL 实时模拟的，仙女棒是长曝光，八音盒的《平安夜》是浏览器现场合成的。</span></div>
+        <div class="feat" data-t="h2"><b>照片不出门</b><span>照片在你自己的电脑上处理：读时间和 GPS、配对实况、压缩、离线查城市名。不上传到任何地方。</span></div>
+        <div class="feat" data-t="h3"><b>实况会动</b><span>iPhone 的实况照片（HEIC + MOV）自动配对，在网页里会动一下，鼠标放上去再动。</span></div>
+        <div class="feat" data-t="h4"><b>会记住她做过的事</b><span>挂上的玻璃球、拆过的格子、剪下的雪花、说过的"好"，下次打开都还在。</span></div>
+        <div class="feat" data-t="h5"><b>没网也能看</b><span>可以"添加到主屏幕"，看过的照片断网也能打开。纯 HTML / CSS / JS，不需要服务器。</span></div>
+        <div class="feat" data-t="h6"><b>可以一直打开</b><span>以后每次打开，开场会换一句话、换一张"那年的今天"；纪念日、生日、每年的十二月，都有不一样的东西。</span></div>
       </div>
     </div>
   </section>
@@ -318,26 +347,26 @@
   <section id="make">
     <div class="wrap">
       <div class="head reveal">
-        <small>make your own</small>
-        <h2>做一个你们自己的</h2>
-        <p>演示里是程序画出来的示例照片，名字是虚构的。换成你们的，只要四步（详细说明在 <a href="https://github.com/__REPO__#readme">README</a>）：</p>
+        <small data-t="mS">make your own</small>
+        <h2 data-t="mH">做一个你们自己的</h2>
+        <p data-t="mP">演示里是程序画出来的示例照片，名字是虚构的。换成你们的，只要四步（详细说明在 <a href="https://github.com/__REPO__#readme">README</a>）：</p>
       </div>
       <div class="steps reveal">
-        <div class="step"><b>下载代码</b><span>从 GitHub 下载，装好 Python、exiftool、ffmpeg。</span></div>
-        <div class="step"><b>放照片</b><span>把照片放进 <code>photos/</code>，实况的 MOV 和照片放在一起。</span></div>
-        <div class="step"><b>改文字</b><span>名字、纪念日、信、倒数日历的话，都在 <code>js/content.js</code>。</span></div>
-        <div class="step"><b>生成</b><span>运行 <code>python tools/build.py</code>，双击 <code>start.bat</code> 打开。</span></div>
+        <div class="step" data-t="s1"><b>下载代码</b><span>从 GitHub 下载，装好 Python、exiftool、ffmpeg。</span></div>
+        <div class="step" data-t="s2"><b>放照片</b><span>把照片放进 <code>photos/</code>，实况的 MOV 和照片放在一起。</span></div>
+        <div class="step" data-t="s3"><b>改文字</b><span>名字、纪念日、信、倒数日历的话，都在 <code>js/content.js</code>。</span></div>
+        <div class="step" data-t="s4"><b>生成</b><span>运行 <code>python tools/build.py</code>，双击 <code>start.bat</code> 打开。</span></div>
       </div>
     </div>
   </section>
 
   <div class="end reveal">
     <div class="merry">Merry Christmas</div>
-    <div class="btns"><a class="btn btn--main" href="../">打开演示 →</a></div>
+    <div class="btns"><a class="btn btn--main" href="../" data-t="open">打开演示 →</a></div>
   </div>
 </main>
 
-<footer>
+<footer data-t="foot">
   演示里的照片是程序画的，照片信息和名字都是编的。<br>
   字体：思源宋体、霞鹜文楷、龙藏体、Sacramento、Cormorant Garamond、IBM Plex Mono（SIL Open Font License）· 地名：GeoNames（CC BY 4.0）· 音乐：《平安夜》《铃儿响叮当》（公有领域）
 </footer>
@@ -345,6 +374,108 @@
 <div class="lb" aria-hidden="true"><img alt=""><p></p></div>
 
 <script>
+  // 中文 / English. The Chinese is what's in the page; the English is here, by data-t key (and by picture file name for alt text).
+  (() => {
+    const EN = {
+      title: 'A Winter Window · a Christmas web page made of photos',
+      desc: 'A fogged-up window, constellations drawn from your photos, photos falling like snow, a tree hung with your days, and a letter by candlelight. A Christmas web page you can fill with your own photos.',
+      sub: 'A Christmas web page made of photos.<br>A fogged-up window, constellations drawn from your photos, photos falling like snow, a tree hung with your days, and a letter by candlelight.',
+      open: 'Open the demo →',
+      source: 'Source on GitHub',
+      tip: 'Desktop and phone · Best with headphones · The demo is in Chinese',
+      chS: '八章', chH: 'Eight chapters',
+      chP: 'Each chapter has a single gesture, so nobody needs instructions.<br>There isn’t a single stock image: the glass, the stars, the snow, the tree, the candlelight and the music box are all drawn and synthesized live in the browser.',
+      c1: 'A fogged-up window. An invisible finger slowly writes Merry Christmas and her name; move the mouse to wipe the fog away, and droplets run down the streaks. Double-click to breathe on the glass, and a hidden line appears.',
+      c2: 'The GPS in your photos becomes stars, and the stars of each city join into a constellation. Days together, cities visited, kilometres travelled side by side: all worked out from the photos.',
+      c3: 'Photos fall like snow, sharp up close and out of focus far away. Tap to catch one, or start from the very first day and go through them one by one.',
+      c4: 'Each glass bauble holds one of your days. Tap the tree to hang it, and another string of lights comes on. Once the tree is full, light the star on top and a present appears underneath.',
+      c5: 'Hold the snow globe and shake it (on a phone, just shake the phone). When the snow settles, a different day is standing inside. Every fifth shake, a handwritten note appears.',
+      c6: 'The cursor becomes a sparkler: hold and write, and the light stays. Press “freeze” to develop it into a photo with an orange date stamp.',
+      c7: 'First break the wax seal on the envelope. Then the room goes dark, the cursor becomes a candle, and only the words in its light can be read. At the end, there is a question.',
+      c8: 'Hold the wax seal to say “yes”, and the last chapter opens: your constellation, and the next star, placed there by her own hand.',
+      f1: 'The envelope and its wax seal: tap the seal to open it',
+      f2: 'Hold the seal: the heartbeat speeds up until she says “yes”',
+      f3: 'Every photo opens: date, place, and Live Photos that move',
+      dS: '从初雪到圣诞', dH: 'From the first snow to Christmas',
+      dP: 'It isn’t a gift you look at once. From the day it’s given until Christmas, there’s an advent door to open every day; on Christmas Day, it opens with a present.<br>Each link below pretends today is that day, so you can try it right now.',
+      d1d: '12 · 07 · first snow', d1h: 'The day it’s given',
+      d1p: 'The first time it opens, snow starts falling in the night sky: “The first snow this year · It’s snowing · I want to watch it with you”. A little gift box appears in the bottom-left corner: an advent calendar with one door a day, each holding one day of your year together.',
+      d1a: 'Open December 7 →',
+      d2h: 'Cut a snowflake',
+      d2p: 'Behind the door: a sheet of paper folded twelve times and a pair of scissors. Drag to cut, unfold, and there’s a snowflake that is hers alone. It can even fall in the snow of every opening from then on.',
+      d2a: 'Open December 12 →',
+      d3h: 'A Christmas cracker',
+      d3p: 'Grab one end and pull. Bang: out drop a paper crown and a little note — a terrible joke, today’s fortune, or “Congratulations, you’ve won a boyfriend”.',
+      d3a: 'Open December 20 →',
+      d4h: 'Midnight on Christmas Eve',
+      d4p: 'If she has the page open, ten seconds before midnight the screen dims and counts down. At midnight: “Merry Christmas”, and straight on to the present.',
+      d4a: 'Start waiting at 23:59:40 →',
+      d5d: '12 · 25 · Christmas', d5h: 'The present under the tree',
+      d5p: 'It opens with a gift box tied with a red ribbon. Inside is “us, this year”: one page per month, with Jingle Bells on a music box. At the end, all the photos fall and grow into a Christmas tree. Every Christmas after that, it uses that year’s photos.',
+      d5a: 'Open Christmas Day →',
+      note: 'Links with a date are only previews: opened doors and a “yes” are kept in this tab only, and disappear when it closes.',
+      pS: '手机上', pH: 'On the phone',
+      pP: 'Re-laid out for portrait screens. You can really shake the phone for the snow globe, and on Android it buzzes gently when you break the seal or hang a bauble. It can also be packaged as an Android app and a Windows program.',
+      hS: '里面是什么', hH: 'How it’s made',
+      h1: '<b>Drawn live</b><span>The fog and droplets on the glass are a real-time WebGL simulation, the sparkler is a long exposure, and the music box’s Silent Night is synthesized in the browser.</span>',
+      h2: '<b>Photos stay home</b><span>Photos are processed on your own computer: reading times and GPS, pairing Live Photos, compressing, looking up city names offline. Nothing is uploaded.</span>',
+      h3: '<b>Live Photos move</b><span>iPhone Live Photos (HEIC + MOV) are paired automatically. They move once on the page, and again when you hover.</span>',
+      h4: '<b>It remembers</b><span>Hung baubles, opened doors, cut snowflakes, the “yes”: all still there the next time.</span>',
+      h5: '<b>Works offline</b><span>Add it to the home screen, and photos already seen open without a connection. Plain HTML / CSS / JS, no server needed.</span>',
+      h6: '<b>Made to keep</b><span>Every time it opens, there’s a new line and an “on this day” photo; anniversaries, birthdays and every December bring something different.</span>',
+      mS: '做一个你们自己的', mH: 'Make your own',
+      mP: 'The demo uses generated sample photos and made-up names. Swapping in yours takes four steps (details in the <a href="https://github.com/__REPO__/blob/main/README.en.md">README</a>):',
+      s1: '<b>Get the code</b><span>Download it from GitHub and install Python, exiftool and ffmpeg.</span>',
+      s2: '<b>Add photos</b><span>Put them in <code>photos/</code>, with each Live Photo’s MOV next to its photo.</span>',
+      s3: '<b>Edit the words</b><span>Names, anniversary, the letter, the advent notes: all in <code>js/content.js</code>.</span>',
+      s4: '<b>Build</b><span>Run <code>python tools/build.py</code>, then double-click <code>start.bat</code> to open it.</span>',
+      foot: 'The photos in the demo are generated; their details and the names are made up.<br>Fonts: Noto Serif SC, LXGW WenKai, Long Cang, Sacramento, Cormorant Garamond, IBM Plex Mono (SIL Open Font License) · Place names: GeoNames (CC BY 4.0) · Music: Silent Night, Jingle Bells (public domain)',
+    };
+    const ALT = {
+      'window.webp': 'Merry Christmas written on a fogged-up window', 'stars.webp': 'Places you’ve been, joined into constellations',
+      'snow.webp': 'Photos falling like snow', 'tree.webp': 'A Christmas tree hung with photo baubles', 'globe.webp': 'A photo inside a snow globe',
+      'sparkler.webp': 'A heart drawn with a sparkler', 'letter.webp': 'A letter by candlelight', 'promise.webp': 'Merry Christmas among the stars',
+      'envelope.webp': 'An envelope closed with a wax seal', 'ask.webp': '“Will you spend every winter from now on with me?”', 'viewer.webp': 'The photo viewer',
+      'gate.webp': 'The opening: it’s snowing, I want to watch it with you', 'advent.webp': 'The advent calendar',
+      'flake-cut.webp': 'Folded paper with a few cuts in it', 'flake.webp': 'The unfolded snowflake', 'cracker.webp': 'A pulled Christmas cracker and its note',
+      'countdown.webp': 'Counting down to midnight on Christmas Eve', 'xmas-film.webp': '“Us, this year”, month by month',
+      'xmas-tree.webp': 'All the photos grow into a Christmas tree', 'phone-gate.webp': 'The opening on a phone', 'phone-window.webp': 'The window on a phone',
+      'phone-stars.webp': 'The constellations on a phone', 'phone-snow.webp': 'The snow on a phone', 'phone-globe.webp': 'The snow globe on a phone',
+      'phone-advent.webp': 'The advent calendar on a phone',
+    };
+    const desc = document.querySelector('meta[name="description"]');
+    const ZH = { title: document.title, desc: desc.content };
+    const texts = [...document.querySelectorAll('[data-t]')];
+    texts.forEach((el) => { el.dataset.zh = el.innerHTML; });
+    const pics = [...document.querySelectorAll('.shot img, .phone img')];
+    pics.forEach((im) => { im.dataset.zh = im.alt; });
+    const buttons = [...document.querySelectorAll('.lang button')];
+
+    function apply(lang) {
+      const en = lang === 'en';
+      document.documentElement.lang = en ? 'en' : 'zh-CN';
+      document.title = en ? EN.title : ZH.title;
+      desc.content = en ? EN.desc : ZH.desc;
+      texts.forEach((el) => { const v = EN[el.dataset.t]; el.innerHTML = en && v ? v : el.dataset.zh; });
+      pics.forEach((im) => { const v = ALT[im.getAttribute('src').split('/').pop()]; im.alt = en && v ? v : im.dataset.zh; });
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
+    }
+
+    const load = () => { try { return localStorage.getItem('intro-lang'); } catch (e) { return null; } };
+    const save = (v) => { try { localStorage.setItem('intro-lang', v); } catch (e) { /* private mode: just don't remember */ } };
+    const asked = new URLSearchParams(location.search).get('lang');
+    const saved = load();
+    const browser = (navigator.languages && navigator.languages[0]) || navigator.language || 'zh';
+    let lang = asked === 'en' || asked === 'zh' ? asked : saved === 'en' || saved === 'zh' ? saved : /^zh/i.test(browser) ? 'zh' : 'en';
+    if (lang === 'en') apply('en');
+    else buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === 'zh')));
+
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      lang = b.dataset.l; apply(lang); save(lang);
+      const u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u);   // a copied link keeps the language
+    }));
+  })();
+
   // gentle snow in the header
   (() => {
     const c = document.getElementById('snow'), g = c.getContext('2d');
@@ -378,7 +509,7 @@
     document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
   })();
 
-  // click a picture to see it big
+  // click a picture to see it big (the caption is the picture's description in the current language)
   (() => {
     const lb = document.querySelector('.lb'), im = lb.querySelector('img'), cap = lb.querySelector('p');
     document.querySelectorAll('.shot img, .phone img').forEach((el) => el.parentElement.addEventListener('click', () => {
