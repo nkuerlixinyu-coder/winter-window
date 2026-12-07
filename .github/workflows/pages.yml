@@ -1,0 +1,47 @@
+# 把仓库发布到 GitHub Pages：介绍页在网站首页，演示在 /demo/。
+# 仓库 Settings → Pages → Source 选 "GitHub Actions"，之后每次推送到 main 都会自动更新。
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Assemble the site
+        env:
+          SITE: ${{ steps.pages.outputs.base_url }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p _site/demo
+          cp -r index.html manifest.webmanifest sw.js css js data assets _site/demo/
+          cp -r intro/shots _site/shots
+          # the intro page points at the site with ../ (so it also works from the repo); on Pages the site is in demo/
+          sed -e 's#\.\./#demo/#g' -e "s#__SITE__#${SITE}#g" -e "s#__REPO__#${REPO}#g" intro/index.html > _site/index.html
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v5

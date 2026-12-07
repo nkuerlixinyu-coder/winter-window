@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>冬夜的窗</title>
+  <meta name="description" content="一扇起雾的窗，一片我们的星座，一场照片做的雪，一棵挂满我们日子的树，一封要在烛光里读的信。">
+  <meta name="theme-color" content="#05070d">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="冬夜的窗">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305070d'/%3E%3Cpath d='M32 14l3.2 11.3L46 22l-8.6 8L46 38l-10.8-3.3L32 46l-3.2-11.3L18 38l8.6-8L18 22l10.8 3.3z' fill='%23ffd9a8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="is-intro">
+
+  <!-- 开场 · 初雪 -->
+  <div class="gate" role="button" tabindex="0" aria-label="开始">
+    <canvas aria-hidden="true"></canvas>
+    <div class="gate__in">
+      <p class="gate__date"></p>
+      <p class="gate__pre"></p>
+      <h1 class="gate__big"></h1>
+      <p class="gate__line"></p>
+    </div>
+    <p class="gate__go"><span></span><small></small></p>
+    <figure class="gate__photo" hidden><img alt=""><figcaption></figcaption></figure>
+  </div>
+
+  <!-- 壹 · 窗 -->
+  <section class="ch ch-window is-active" data-ch="0" aria-label="起雾的窗">
+    <canvas class="glass" aria-hidden="true"></canvas>
+    <div class="glass-fallback" aria-hidden="true"></div>
+    <p class="glass-hint" data-fill="glass.breathHint"></p>
+    <div class="scroll-cue" aria-hidden="true"><i></i><span>往下</span></div>
+  </section>
+
+  <!-- 贰 · 星 -->
+  <section class="ch ch-sky" data-ch="1" aria-label="我们的星座">
+    <canvas class="sky" aria-hidden="true"></canvas>
+    <div class="sky-ui">
+      <div class="sky-bigdate" aria-hidden="true"></div>
+      <header class="sky-head">
+        <h2 class="sky-title" data-fill="sky.title"></h2>
+        <dl class="stats">
+          <div><dt>在一起</dt><dd><b data-count="days">0</b><small>天</small></dd></div>
+          <div><dt>照片</dt><dd><b data-count="photos">0</b><small>张</small></dd></div>
+          <div><dt>会动的</dt><dd><b data-count="lives">0</b><small>段实况</small></dd></div>
+          <div><dt>城市</dt><dd><b data-count="cities">0</b><small>座</small></dd></div>
+          <div><dt>地方</dt><dd><b data-count="places">0</b><small>个</small></dd></div>
+          <div><dt>一起走过</dt><dd><b data-count="km">0</b><small>公里</small></dd></div>
+        </dl>
+        <p class="sky-fact" data-cursor="btn" data-cursor-label="看看"></p>
+      </header>
+      <div class="tl">
+        <button class="tl__play" data-cursor="btn"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg><span data-fill="sky.replay"></span></button>
+        <div class="tl__track" data-cursor="drag" data-cursor-label="拖动时间">
+          <div class="tl__line"></div><div class="tl__fill"></div>
+          <div class="tl__ticks"></div>
+          <div class="tl__handle"><span class="tl__date"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 叁 · 雪 -->
+  <section class="ch ch-snow" data-ch="2" aria-label="照片做的雪">
+    <canvas class="snowfx" aria-hidden="true"></canvas>
+    <div class="snow-cards"></div>
+    <div class="snow-ui">
+      <h2 class="snow-title"><span data-fill="snow.title"></span><small data-fill="snow.sub"></small></h2>
+      <button class="snow-start" data-cursor="btn"><span data-fill="snow.start"></span><i>→</i></button>
+    </div>
+  </section>
+
+  <!-- 肆 · 树 -->
+  <section class="ch ch-tree" data-ch="3" aria-label="圣诞树">
+    <canvas class="tree" aria-hidden="true"></canvas>
+    <header class="tree-head"><h2 class="tree-title" data-fill="tree.title"></h2><small data-fill="tree.sub"></small></header>
+    <div class="tree-gifts"></div>
+    <p class="tree-hint"></p>
+    <div class="gcard" role="dialog" aria-label="礼物">
+      <div class="gcard__in"><span class="gcard__no"></span><b class="gcard__stamp"></b><h3 class="gcard__t"></h3><p class="gcard__x"></p><p class="gcard__n"></p></div>
+      <em class="gcard__close" data-fill="tree.keep"></em>
+    </div>
+  </section>
+
+  <!-- 伍 · 球 -->
+  <section class="ch ch-globe" data-ch="4" aria-label="水晶球">
+    <canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas>
+    <header class="globe-head"><h2 class="globe-title" data-fill="globe.title"></h2><small data-fill="globe.sub"></small></header>
+    <div class="globe-hit" data-cursor="shake"></div>
+    <p class="globe-hint" data-fill="globe.hint"></p>
+    <button class="globe-view" data-cursor="btn" data-fill="globe.view"></button>
+  </section>
+
+  <!-- 陆 · 光 -->
+  <section class="ch ch-light" data-ch="5" aria-label="仙女棒">
+    <canvas class="sparkler" aria-hidden="true"></canvas>
+    <p class="light-hint" data-fill="light.invite"></p>
+    <p class="light-sub" data-fill="light.hold"></p>
+    <button class="light-erase" data-cursor="btn" aria-label="擦掉"><svg viewBox="0 0 24 24"><path d="M5 19h14M7 15l7-9 4 3-7 9H8z"/></svg><span data-fill="light.erase"></span></button>
+    <button class="light-shutter" data-cursor="btn" aria-label="定格">
+      <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><circle class="in" cx="24" cy="24" r="15"/></svg>
+      <span data-fill="light.shutter"></span>
+    </button>
+    <div class="light-flash"></div>
+    <figure class="light-print">
+      <img alt="">
+      <figcaption><a download data-cursor="btn">保存这张</a><button class="light-print__close" data-cursor="btn">再写一次</button></figcaption>
+    </figure>
+  </section>
+
+  <!-- 柒 · 信 -->
+  <section class="ch ch-letter" data-ch="6" aria-label="一封信">
+    <div class="letter-room">
+      <article class="letter letter--base"><div class="letter__text"></div></article>
+      <article class="letter letter--lit" aria-hidden="true"><div class="letter__text"></div></article>
+    </div>
+    <!-- first, a small envelope, sealed -->
+    <div class="env">
+      <div class="env__body">
+        <div class="env__inside"></div>
+        <div class="env__paper"><i></i><i></i><i></i><i></i></div>
+        <div class="env__pocket"><b class="f-l"></b><b class="f-r"></b><b class="f-b"></b><span class="env__to"></span><span class="env__mark"></span></div>
+        <div class="env__flapw"><div class="env__flapshade"><div class="env__flap"></div></div><span class="env__half t"><i></i></span></div>
+        <button class="env__seal" data-cursor="btn" data-cursor-label="拆开" aria-label="拆开"><span class="env__half b"><i></i></span><svg class="env__crack" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="d" d="M0 51 L9 48.5 L17 53 L26 49.5 L34 54 L43 50 L50 55 L58 50.5 L66 54.5 L75 49 L84 53 L92 49.5 L100 52" pathLength="100"/><path class="l" d="M0 51 L9 48.5 L17 53 L26 49.5 L34 54 L43 50 L50 55 L58 50.5 L66 54.5 L75 49 L84 53 L92 49.5 L100 52" pathLength="100"/></svg></button>
+        <div class="env__light"></div>
+      </div>
+      <p class="env__hint"></p>
+    </div>
+    <div class="ask">
+      <p class="ask__q"></p>
+      <button class="seal" data-cursor="hold" aria-label="按住">
+        <svg class="seal__ring" viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="56"/><circle class="on" cx="60" cy="60" r="56" pathLength="100"/></svg>
+        <span class="seal__wax"><b class="seal__mark"></b></span>
+      </button>
+      <p class="ask__hold"></p>
+    </div>
+    <button class="letter-skip" data-cursor="btn"></button>
+    <div class="flame" aria-hidden="true"><i></i><i></i><i></i></div>
+  </section>
+
+  <!-- 捌 · 约 -->
+  <section class="ch ch-finale" data-ch="7" aria-label="约定">
+    <canvas class="sky sky--finale" aria-hidden="true"></canvas>
+    <div class="fin-ui">
+      <p class="fin-line" data-k="0"></p>
+      <p class="fin-line" data-k="1"></p>
+      <div class="fin-title">
+        <h2 class="fin-script" data-fill="finale.title"></h2>
+        <p class="fin-sub" data-fill="finale.sub"></p>
+        <p class="fin-days"></p>
+      </div>
+      <p class="fin-invite"></p>
+      <button class="fin-next" data-cursor="btn" hidden><i aria-hidden="true"></i><span data-fill="xmas.replayLater"></span></button>
+      <button class="fin-again" data-cursor="btn">再看一遍</button>
+    </div>
+  </section>
+
+  <!-- chrome -->
+  <div class="chap-tag" aria-live="polite"><b></b><span></span><em></em></div>
+  <nav class="rail" aria-label="章节"></nav>
+  <div class="mnav" aria-label="翻页"><button class="mnav__up" aria-label="上一章"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><button class="mnav__down" aria-label="下一章"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+  <button class="sound" data-cursor="btn" aria-label="声音" aria-pressed="false"><i></i><i></i><i></i><i></i></button>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="demo-flag" hidden>示例照片 · 运行 tools/build.py 换成你们的</div>
+
+  <script>
+    // a browser from before 2017 cannot even read the scripts below: say so, instead of a dark screen
+    (function () {
+      try { new Function('var o = { ...{ a: 1 } }; var f = (x = 1) => `${x}`; class K {}'); return; } catch (e) {}
+      var d = document.createElement('div');
+      d.setAttribute('style', 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:32px;background:#05070d;color:#f1e4cf;font:16px/1.9 sans-serif;text-align:center');
+      d.innerHTML = '这个浏览器太旧了，打不开这份礼物。<br>' + (window.AppBridge
+        ? '请先在应用商店里更新「Android System WebView」（或 Chrome），再打开这个应用。'
+        : '请用最新的 Chrome 或 Edge 打开。');
+      document.body.appendChild(d);
+    })();
+  </script>
+  <script src="js/content.js"></script>
+  <script src="data/memories.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/glass.js"></script>
+  <script src="js/sky.js"></script>
+  <script src="js/snow.js"></script>
+  <script src="js/tree.js"></script>
+  <script src="js/globe.js"></script>
+  <script src="js/viewer.js"></script>
+  <script src="js/sparkler.js"></script>
+  <script src="js/letter.js"></script>
+  <script src="js/advent.js"></script>
+  <script src="js/xmas.js"></script>
+  <script src="js/flake.js"></script>
+  <script src="js/cracker.js"></script>
+  <script src="js/gate.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/extras.js"></script>
+</body>
+</html>

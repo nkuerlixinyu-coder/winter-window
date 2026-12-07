@@ -1,0 +1,10 @@
+LXGWWenKai-Regular.ttf https://github.com/lxgw/LxgwWenKai/releases/download/v1.530/LXGWWenKai-Regular.ttf
+NotoSerifSC-Regular.otf https://github.com/notofonts/noto-cjk/raw/main/Serif/SubsetOTF/SC/NotoSerifSC-Regular.otf
+NotoSerifSC-Light.otf https://github.com/notofonts/noto-cjk/raw/main/Serif/SubsetOTF/SC/NotoSerifSC-Light.otf
+NotoSerifSC-SemiBold.otf https://github.com/notofonts/noto-cjk/raw/main/Serif/SubsetOTF/SC/NotoSerifSC-SemiBold.otf
+LongCang-Regular.ttf https://github.com/google/fonts/raw/main/ofl/longcang/LongCang-Regular.ttf
+CormorantGaramond-Italic.ttf https://github.com/google/fonts/raw/main/ofl/cormorantgaramond/CormorantGaramond-Italic%5Bwght%5D.ttf
+CormorantGaramond.ttf https://github.com/google/fonts/raw/main/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf
+IBMPlexMono-Light.ttf https://github.com/google/fonts/raw/main/ofl/ibmplexmono/IBMPlexMono-Light.ttf
+IBMPlexMono-Regular.ttf https://github.com/google/fonts/raw/main/ofl/ibmplexmono/IBMPlexMono-Regular.ttf
+Sacramento-Regular.ttf https://github.com/google/fonts/raw/main/ofl/sacramento/Sacramento-Regular.ttf

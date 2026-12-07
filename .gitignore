@@ -1,0 +1,29 @@
+# 你们自己的照片和由它们生成的私人文件
+photos/
+content/captions.json
+content/places.json
+
+# 打包产物
+dist/
+*.apk
+*.zip
+
+# 安卓签名钥匙和密码（备份到别处，千万不要提交）
+*.jks
+*.keystore
+release-key*.txt
+tools/app/android/version.txt
+
+# 下载来的第三方大文件（见 README）
+tools/fonts-src/
+tools/geo/
+
+# 构建缓存（里面有照片的完整路径）
+tools/.cache/
+__pycache__/
+*.pyc
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini

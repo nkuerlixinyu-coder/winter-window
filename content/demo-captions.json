@@ -1,0 +1,81 @@
+{
+  "_说明": "示例说明文字（真实照片请改 content/captions.json）",
+  "IMG_0520.JPG": {
+    "title": "第一天",
+    "note": "那天的风有点大，你一直在笑。",
+    "star": true,
+    "hide": false
+  },
+  "IMG_0521.JPG": {
+    "title": "",
+    "note": "你说江对面的灯像一整盒打翻的糖。",
+    "star": false,
+    "hide": false
+  },
+  "IMG_0611.JPG": {
+    "title": "",
+    "note": "梧桐叶子把光切成一片一片的。",
+    "star": false,
+    "hide": false
+  },
+  "IMG_0703.JPG": {
+    "title": "",
+    "note": "等日落等到腿都酸了，但是值得。",
+    "star": false,
+    "hide": false
+  },
+  "IMG_1004.JPG": {
+    "title": "",
+    "note": "海风把你的头发吹乱了，我没告诉你。",
+    "star": false,
+    "hide": false
+  },
+  "IMG_1224.JPG": {
+    "title": "第一个圣诞",
+    "note": "我们的第一个平安夜。",
+    "star": true,
+    "hide": false
+  },
+  "IMG_1225.JPG": {
+    "title": "",
+    "note": "零点过一分，你说圣诞快乐。",
+    "star": false,
+    "hide": false
+  },
+  "IMG_0131.JPG": {
+    "title": "",
+    "note": "零下二十度，你非要吃冰棍。",
+    "star": false,
+    "hide": false
+  },
+  "IMG_0405.JPG": {
+    "title": "",
+    "note": "火锅辣到你说再也不来了，第二天又来了。",
+    "star": false,
+    "hide": false
+  },
+  "IMG_0716.JPG": {
+    "title": "",
+    "note": "洱海的早晨，安静得能听见你呼吸。",
+    "star": false,
+    "hide": false
+  },
+  "IMG_0717.JPG": {
+    "title": "",
+    "note": "第一次看见那么多星星。",
+    "star": false,
+    "hide": false
+  },
+  "IMG_1001.JPG": {
+    "title": "",
+    "note": "人山人海里，我只看得到你。",
+    "star": false,
+    "hide": false
+  },
+  "IMG_1128.JPG": {
+    "title": "",
+    "note": "今年的第一场雪，和你。",
+    "star": false,
+    "hide": false
+  }
+}

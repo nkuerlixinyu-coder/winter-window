@@ -1,0 +1,2 @@
+把背景音乐 mp3 放在这个文件夹里，然后在 js/content.js 的 music 一栏写上路径，例如：
+music: 'assets/music/our-song.mp3',
