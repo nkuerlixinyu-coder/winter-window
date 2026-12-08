@@ -16,6 +16,8 @@ The page itself is in Chinese. Every line of text lives in `js/content.js`, so i
 
 **Live demo:** <https://nkuerlixinyu-coder.github.io/winter-window/?lang=en>
 
+**Video:** <https://www.bilibili.com/video/BV1XtkozBEJY> (Bilibili, in Chinese)
+
 ![Merry Christmas written on a fogged-up window](intro/shots/window.webp)
 
 | II · Stars | IV · Tree |

@@ -14,6 +14,8 @@
 
 **在线演示：** <https://nkuerlixinyu-coder.github.io/winter-window/>
 
+**视频介绍：** <https://www.bilibili.com/video/BV1XtkozBEJY>（B 站）
+
 ![起雾的窗户上写着 Merry Christmas](intro/shots/window.webp)
 
 | 贰 · 星 | 肆 · 树 |
